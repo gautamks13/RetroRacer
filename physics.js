@@ -191,95 +191,202 @@ class Vehicle {
     }
 
     drawCar(ctx) {
-        // Car body - main chassis
-        const gradient = ctx.createLinearGradient(-this.width/2, -this.height/2, this.width/2, this.height/2);
-        gradient.addColorStop(0, '#ff0080');
-        gradient.addColorStop(0.5, '#ff3399');
-        gradient.addColorStop(1, '#cc0066');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(-this.width/2, -this.height/2, this.width, this.height);
+        // Realistic car body with proper proportions
+        const bodyWidth = this.width;
+        const bodyHeight = this.height - 8;
+        const roofHeight = bodyHeight * 0.4;
+        const windowHeight = roofHeight * 0.8;
         
-        // Car body outline
-        ctx.strokeStyle = '#ff0080';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(-this.width/2, -this.height/2, this.width, this.height);
+        // Main car body (lower section)
+        const bodyGradient = ctx.createLinearGradient(-bodyWidth/2, -bodyHeight/2, bodyWidth/2, bodyHeight/2);
+        bodyGradient.addColorStop(0, '#ff0080');
+        bodyGradient.addColorStop(0.3, '#ff3399');
+        bodyGradient.addColorStop(0.7, '#cc0066');
+        bodyGradient.addColorStop(1, '#aa0055');
+        ctx.fillStyle = bodyGradient;
         
-        // Hood detail
-        ctx.fillStyle = '#ff66b3';
-        ctx.fillRect(-this.width/2 + 2, -this.height/2 + 2, this.width/3, this.height - 4);
+        // Car body shape (rounded rectangle for realism)
+        ctx.beginPath();
+        ctx.roundRect(-bodyWidth/2, -bodyHeight/2 + roofHeight/2, bodyWidth, bodyHeight - roofHeight/2, 3);
+        ctx.fill();
         
-        // Car windows - tinted with neon glow
-        const windowGradient = ctx.createLinearGradient(-this.width/2 + 5, -this.height/2 + 3, this.width/2 - 5, -this.height/2 + 12);
-        windowGradient.addColorStop(0, '#00ffff');
-        windowGradient.addColorStop(1, '#0099cc');
-        ctx.fillStyle = windowGradient;
-        ctx.fillRect(-this.width/2 + 8, -this.height/2 + 3, this.width - 16, this.height/2 - 2);
+        // Car roof section
+        const roofGradient = ctx.createLinearGradient(-bodyWidth/3, -bodyHeight/2, bodyWidth/3, -bodyHeight/2 + roofHeight);
+        roofGradient.addColorStop(0, '#ff3399');
+        roofGradient.addColorStop(1, '#ff0080');
+        ctx.fillStyle = roofGradient;
         
-        // Window frame
+        ctx.beginPath();
+        ctx.roundRect(-bodyWidth/3, -bodyHeight/2, bodyWidth * 2/3, roofHeight, 5);
+        ctx.fill();
+        
+        // Windshield and windows
+        ctx.fillStyle = '#001a33';
         ctx.strokeStyle = '#00ffff';
         ctx.lineWidth = 1;
-        ctx.strokeRect(-this.width/2 + 8, -this.height/2 + 3, this.width - 16, this.height/2 - 2);
         
-        // Headlights
-        ctx.fillStyle = '#ffff99';
+        // Front windshield
         ctx.beginPath();
-        ctx.arc(this.width/2 - 5, -this.height/2 + 8, 3, 0, Math.PI * 2);
+        ctx.moveTo(bodyWidth/3 - 5, -bodyHeight/2 + 2);
+        ctx.lineTo(bodyWidth/2 - 8, -bodyHeight/2 + roofHeight - 2);
+        ctx.lineTo(-bodyWidth/6, -bodyHeight/2 + roofHeight - 2);
+        ctx.lineTo(-bodyWidth/6, -bodyHeight/2 + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        
+        // Rear window
+        ctx.beginPath();
+        ctx.moveTo(-bodyWidth/3 + 5, -bodyHeight/2 + 2);
+        ctx.lineTo(-bodyWidth/2 + 8, -bodyHeight/2 + roofHeight - 2);
+        ctx.lineTo(bodyWidth/6, -bodyHeight/2 + roofHeight - 2);
+        ctx.lineTo(bodyWidth/6, -bodyHeight/2 + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        
+        // Side windows
+        ctx.fillRect(-bodyWidth/6 - 2, -bodyHeight/2 + 2, 4, roofHeight - 4);
+        ctx.strokeRect(-bodyWidth/6 - 2, -bodyHeight/2 + 2, 4, roofHeight - 4);
+        
+        // Hood details
+        ctx.strokeStyle = '#ff66b3';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(bodyWidth/2 - 5, -bodyHeight/2 + roofHeight/2 + 2);
+        ctx.lineTo(bodyWidth/2 - 15, -bodyHeight/2 + roofHeight/2 + 2);
+        ctx.moveTo(bodyWidth/2 - 5, -bodyHeight/2 + roofHeight/2 + 6);
+        ctx.lineTo(bodyWidth/2 - 15, -bodyHeight/2 + roofHeight/2 + 6);
+        ctx.stroke();
+        
+        // Grille
+        ctx.fillStyle = '#333';
+        ctx.fillRect(bodyWidth/2 - 3, -bodyHeight/2 + roofHeight/2, 2, bodyHeight/3);
+        ctx.strokeStyle = '#666';
+        ctx.strokeRect(bodyWidth/2 - 3, -bodyHeight/2 + roofHeight/2, 2, bodyHeight/3);
+        
+        // Headlights (more realistic)
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(bodyWidth/2 - 2, -bodyHeight/2 + roofHeight/2 + 3, 3, 2, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#ffff00';
         ctx.lineWidth = 1;
         ctx.stroke();
         
-        // Taillights
-        ctx.fillStyle = '#ff3333';
         ctx.beginPath();
-        ctx.arc(-this.width/2 + 3, -this.height/2 + 8, 2, 0, Math.PI * 2);
+        ctx.ellipse(bodyWidth/2 - 2, -bodyHeight/2 + roofHeight/2 + 8, 3, 2, 0, 0, Math.PI * 2);
         ctx.fill();
-        
-        // Wheels with better design
-        ctx.fillStyle = '#222';
-        ctx.beginPath();
-        ctx.arc(-this.width/2 + 15, this.height/2 - 2, 8, 0, Math.PI * 2);
-        ctx.arc(this.width/2 - 15, this.height/2 - 2, 8, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Wheel rims with spokes
-        ctx.strokeStyle = '#00ff00';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(-this.width/2 + 15, this.height/2 - 2, 6, 0, Math.PI * 2);
-        ctx.arc(this.width/2 - 15, this.height/2 - 2, 6, 0, Math.PI * 2);
         ctx.stroke();
         
-        // Wheel spokes
+        // Taillights
+        ctx.fillStyle = '#ff0000';
+        ctx.beginPath();
+        ctx.ellipse(-bodyWidth/2 + 2, -bodyHeight/2 + roofHeight/2 + 5, 2, 1.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#aa0000';
+        ctx.stroke();
+        
+        // Door handles and lines
+        ctx.strokeStyle = '#ff66b3';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(-bodyWidth/4, -bodyHeight/2 + roofHeight - 2);
+        ctx.lineTo(-bodyWidth/4, bodyHeight/2 - roofHeight/2);
+        ctx.moveTo(bodyWidth/4, -bodyHeight/2 + roofHeight - 2);
+        ctx.lineTo(bodyWidth/4, bodyHeight/2 - roofHeight/2);
+        ctx.stroke();
+        
+        // Realistic wheels with proper positioning
+        const wheelRadius = 9;
+        const wheelY = this.height/2 - 3;
+        
+        // Wheel wells
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(-bodyWidth/2 + 15, wheelY, wheelRadius + 2, 0, Math.PI * 2);
+        ctx.arc(bodyWidth/2 - 15, wheelY, wheelRadius + 2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Tires
+        ctx.fillStyle = '#1a1a1a';
+        ctx.beginPath();
+        ctx.arc(-bodyWidth/2 + 15, wheelY, wheelRadius, 0, Math.PI * 2);
+        ctx.arc(bodyWidth/2 - 15, wheelY, wheelRadius, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Tire sidewall details
+        ctx.strokeStyle = '#333';
         ctx.lineWidth = 1;
-        for (let i = 0; i < 4; i++) {
-            const angle = (i * Math.PI) / 2;
-            // Front wheel spokes
+        ctx.beginPath();
+        ctx.arc(-bodyWidth/2 + 15, wheelY, wheelRadius - 1, 0, Math.PI * 2);
+        ctx.arc(bodyWidth/2 - 15, wheelY, wheelRadius - 1, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        // Rims (more realistic)
+        const rimGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, wheelRadius - 2);
+        rimGradient.addColorStop(0, '#silver');
+        rimGradient.addColorStop(0.7, '#999');
+        rimGradient.addColorStop(1, '#555');
+        
+        // Front wheel rim
+        ctx.save();
+        ctx.translate(-bodyWidth/2 + 15, wheelY);
+        ctx.fillStyle = rimGradient;
+        ctx.beginPath();
+        ctx.arc(0, 0, wheelRadius - 2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Rim spokes
+        ctx.strokeStyle = '#00ff00';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 5; i++) {
+            const angle = (i * Math.PI * 2) / 5;
             ctx.beginPath();
-            ctx.moveTo(-this.width/2 + 15, this.height/2 - 2);
-            ctx.lineTo(
-                -this.width/2 + 15 + Math.cos(angle) * 4,
-                this.height/2 - 2 + Math.sin(angle) * 4
-            );
-            ctx.stroke();
-            
-            // Rear wheel spokes
-            ctx.beginPath();
-            ctx.moveTo(this.width/2 - 15, this.height/2 - 2);
-            ctx.lineTo(
-                this.width/2 - 15 + Math.cos(angle) * 4,
-                this.height/2 - 2 + Math.sin(angle) * 4
-            );
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(angle) * (wheelRadius - 3), Math.sin(angle) * (wheelRadius - 3));
             ctx.stroke();
         }
+        ctx.restore();
+        
+        // Rear wheel rim
+        ctx.save();
+        ctx.translate(bodyWidth/2 - 15, wheelY);
+        ctx.fillStyle = rimGradient;
+        ctx.beginPath();
+        ctx.arc(0, 0, wheelRadius - 2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Rim spokes
+        ctx.strokeStyle = '#00ff00';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 5; i++) {
+            const angle = (i * Math.PI * 2) / 5;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(angle) * (wheelRadius - 3), Math.sin(angle) * (wheelRadius - 3));
+            ctx.stroke();
+        }
+        ctx.restore();
         
         // Neon underglow effect
         ctx.shadowColor = '#ff0080';
-        ctx.shadowBlur = 10;
-        ctx.strokeStyle = '#ff0080';
+        ctx.shadowBlur = 8;
+        ctx.strokeStyle = 'rgba(255, 0, 128, 0.6)';
         ctx.lineWidth = 1;
-        ctx.strokeRect(-this.width/2 - 1, -this.height/2 - 1, this.width + 2, this.height + 2);
+        ctx.strokeRect(-bodyWidth/2 - 1, -bodyHeight/2 - 1, bodyWidth + 2, bodyHeight + 2);
         ctx.shadowBlur = 0;
+        
+        // License plate
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(-8, bodyHeight/2 - roofHeight/2 - 3, 16, 4);
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 0.5;
+        ctx.strokeRect(-8, bodyHeight/2 - roofHeight/2 - 3, 16, 4);
+        ctx.fillStyle = '#000';
+        ctx.font = '3px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('RETRO', 0, bodyHeight/2 - roofHeight/2 - 1);
     }
 
     drawBike(ctx) {

@@ -131,20 +131,20 @@ class Game {
         for (let x = startX; x < endX; x += this.spawnDistance + Math.random() * 100) {
             const groundY = this.physics.getGroundHeight(x, null);
             
-            // Spawn aura coins
+            // Spawn aura coins - much closer to ground
             if (Math.random() < 0.7) {
                 this.collectibles.push(new Collectible(
                     x,
-                    groundY - 100 - Math.random() * 100,
+                    groundY - 30 - Math.random() * 20, // Much closer to ground
                     'aura'
                 ));
             }
             
-            // Spawn fuel less frequently
+            // Spawn fuel less frequently - also closer to ground
             if (Math.random() < 0.3) {
                 this.collectibles.push(new Collectible(
                     x + 50,
-                    groundY - 80 - Math.random() * 50,
+                    groundY - 25 - Math.random() * 15, // Closer to ground
                     'fuel'
                 ));
             }
@@ -303,19 +303,26 @@ class Game {
 
     drawBackground() {
         const selectedMap = window.gameState?.selectedMap || 'normal';
+        const currentTime = Date.now() * 0.001; // Current time in seconds
+        
+        // Day/Night cycle based on distance (every 500 meters)
+        const isNight = Math.floor(this.distance / 500) % 2 === 1;
         
         if (selectedMap === 'space') {
             // Space background
             this.ctx.fillStyle = '#000011';
             this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
             
-            // Stars
+            // Animated stars
             this.ctx.fillStyle = '#ffffff';
-            for (let i = 0; i < 100; i++) {
-                const x = (i * 73) % this.canvas.width;
+            for (let i = 0; i < 150; i++) {
+                const x = (i * 73 + currentTime * 10) % this.canvas.width;
                 const y = (i * 97) % this.canvas.height;
+                const twinkle = Math.sin(currentTime * 2 + i) * 0.5 + 0.5;
+                this.ctx.globalAlpha = 0.3 + twinkle * 0.7;
                 this.ctx.fillRect(x, y, 1, 1);
             }
+            this.ctx.globalAlpha = 1;
             
             // Distant planets
             this.ctx.fillStyle = '#ff0080';
@@ -328,36 +335,137 @@ class Game {
             this.ctx.arc(this.canvas.width * 0.2, this.canvas.height * 0.3, 20, 0, Math.PI * 2);
             this.ctx.fill();
         } else {
-            // Normal retro background
-            const gradient = this.ctx.createLinearGradient(0, 0, 0, this.canvas.height);
-            gradient.addColorStop(0, '#ff0080');
-            gradient.addColorStop(0.5, '#8000ff');
-            gradient.addColorStop(1, '#000428');
+            // Dynamic day/night background
+            let gradient;
+            if (isNight) {
+                // Night colors
+                gradient = this.ctx.createLinearGradient(0, 0, 0, this.canvas.height);
+                gradient.addColorStop(0, '#000033');
+                gradient.addColorStop(0.3, '#001166');
+                gradient.addColorStop(0.7, '#002299');
+                gradient.addColorStop(1, '#000428');
+            } else {
+                // Day colors
+                gradient = this.ctx.createLinearGradient(0, 0, 0, this.canvas.height);
+                gradient.addColorStop(0, '#ff0080');
+                gradient.addColorStop(0.5, '#8000ff');
+                gradient.addColorStop(1, '#000428');
+            }
             
             this.ctx.fillStyle = gradient;
             this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
             
-            // Retro sun
-            this.ctx.fillStyle = '#ffff00';
-            this.ctx.beginPath();
-            this.ctx.arc(this.canvas.width * 0.8, this.canvas.height * 0.2, 50, 0, Math.PI * 2);
-            this.ctx.fill();
+            // Dynamic clouds
+            this.drawClouds(currentTime, isNight);
             
-            // Sun rays
-            this.ctx.strokeStyle = '#ffff00';
-            this.ctx.lineWidth = 2;
-            for (let i = 0; i < 12; i++) {
-                const angle = (i * Math.PI * 2) / 12;
-                const startX = this.canvas.width * 0.8 + Math.cos(angle) * 60;
-                const startY = this.canvas.height * 0.2 + Math.sin(angle) * 60;
-                const endX = this.canvas.width * 0.8 + Math.cos(angle) * 80;
-                const endY = this.canvas.height * 0.2 + Math.sin(angle) * 80;
-                
+            // Dynamic sun/moon
+            if (isNight) {
+                // Moon
+                this.ctx.fillStyle = '#eeeeee';
+                const moonX = this.canvas.width * 0.8;
+                const moonY = this.canvas.height * 0.2;
                 this.ctx.beginPath();
-                this.ctx.moveTo(startX, startY);
-                this.ctx.lineTo(endX, endY);
-                this.ctx.stroke();
+                this.ctx.arc(moonX, moonY, 30, 0, Math.PI * 2);
+                this.ctx.fill();
+                
+                // Moon craters
+                this.ctx.fillStyle = '#cccccc';
+                this.ctx.beginPath();
+                this.ctx.arc(moonX - 8, moonY - 5, 4, 0, Math.PI * 2);
+                this.ctx.arc(moonX + 6, moonY + 8, 3, 0, Math.PI * 2);
+                this.ctx.arc(moonX - 4, moonY + 12, 2, 0, Math.PI * 2);
+                this.ctx.fill();
+                
+                // Stars in night sky
+                this.ctx.fillStyle = '#ffffff';
+                for (let i = 0; i < 80; i++) {
+                    const x = (i * 83) % this.canvas.width;
+                    const y = (i * 127) % (this.canvas.height * 0.6);
+                    const twinkle = Math.sin(currentTime * 3 + i) * 0.3 + 0.7;
+                    this.ctx.globalAlpha = twinkle;
+                    this.ctx.fillRect(x, y, 1, 1);
+                }
+                this.ctx.globalAlpha = 1;
+            } else {
+                // Sun
+                this.ctx.fillStyle = '#ffff00';
+                const sunX = this.canvas.width * 0.8;
+                const sunY = this.canvas.height * 0.2;
+                this.ctx.beginPath();
+                this.ctx.arc(sunX, sunY, 40, 0, Math.PI * 2);
+                this.ctx.fill();
+                
+                // Animated sun rays
+                this.ctx.strokeStyle = '#ffff00';
+                this.ctx.lineWidth = 2;
+                for (let i = 0; i < 12; i++) {
+                    const angle = (i * Math.PI * 2) / 12 + currentTime * 0.5;
+                    const rayLength = 60 + Math.sin(currentTime * 2 + i) * 10;
+                    const startX = sunX + Math.cos(angle) * 50;
+                    const startY = sunY + Math.sin(angle) * 50;
+                    const endX = sunX + Math.cos(angle) * rayLength;
+                    const endY = sunY + Math.sin(angle) * rayLength;
+                    
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(startX, startY);
+                    this.ctx.lineTo(endX, endY);
+                    this.ctx.stroke();
+                }
             }
+            
+            // Flying birds (day only)
+            if (!isNight) {
+                this.drawBirds(currentTime);
+            }
+        }
+    }
+    
+    drawClouds(time, isNight) {
+        const cloudColor = isNight ? 'rgba(100, 100, 150, 0.4)' : 'rgba(255, 255, 255, 0.6)';
+        this.ctx.fillStyle = cloudColor;
+        
+        // Multiple cloud layers with different speeds
+        for (let layer = 0; layer < 3; layer++) {
+            const speed = (layer + 1) * 15;
+            const yOffset = layer * 60 + 80;
+            
+            for (let i = 0; i < 8; i++) {
+                const x = ((i * 200 + time * speed) % (this.canvas.width + 100)) - 50;
+                const y = yOffset + Math.sin(time * 0.5 + i) * 20;
+                
+                // Draw cloud shape
+                this.drawCloud(x, y, 40 + layer * 10);
+            }
+        }
+    }
+    
+    drawCloud(x, y, size) {
+        this.ctx.beginPath();
+        // Main cloud body
+        this.ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+        this.ctx.arc(x + size * 0.3, y, size * 0.4, 0, Math.PI * 2);
+        this.ctx.arc(x - size * 0.3, y, size * 0.4, 0, Math.PI * 2);
+        this.ctx.arc(x + size * 0.1, y - size * 0.3, size * 0.3, 0, Math.PI * 2);
+        this.ctx.arc(x - size * 0.1, y - size * 0.2, size * 0.25, 0, Math.PI * 2);
+        this.ctx.fill();
+    }
+    
+    drawBirds(time) {
+        this.ctx.strokeStyle = '#333333';
+        this.ctx.lineWidth = 1;
+        
+        for (let i = 0; i < 6; i++) {
+            const x = ((i * 150 + time * 30) % (this.canvas.width + 50)) - 25;
+            const y = 100 + i * 20 + Math.sin(time * 2 + i) * 15;
+            const wingPhase = Math.sin(time * 8 + i * 0.5);
+            
+            // Bird body (simple V shape)
+            this.ctx.beginPath();
+            this.ctx.moveTo(x - 3, y);
+            this.ctx.lineTo(x - 8, y - 3 + wingPhase);
+            this.ctx.moveTo(x - 3, y);
+            this.ctx.lineTo(x + 2, y - 3 - wingPhase);
+            this.ctx.stroke();
         }
     }
 
