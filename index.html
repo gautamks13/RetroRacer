@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Hill Climber - 80s Racing Adventure</title>
+    <meta name="description" content="80s-themed Hill Climb Racing game with retro vibes">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="mainMenu" class="screen active">
+        <div class="retro-container">
+            <h1 class="neon-title">RETRO HILL CLIMBER</h1>
+            <div class="menu-grid">
+                <button class="retro-btn primary" onclick="showGame()">
+                    <span>START GAME</span>
+                </button>
+                <button class="retro-btn" onclick="showScreen('characterSelect')">
+                    <span>SELECT AVATAR</span>
+                </button>
+                <button class="retro-btn" onclick="showScreen('vehicleSelect')">
+                    <span>SELECT VEHICLE</span>
+                </button>
+                <button class="retro-btn" onclick="showScreen('mapSelect')">
+                    <span>SELECT MAP</span>
+                </button>
+                <button class="retro-btn" onclick="showScreen('settings')">
+                    <span>SETTINGS</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Selection Screen -->
+    <div id="characterSelect" class="screen">
+        <div class="retro-container">
+            <h2 class="screen-title">SELECT AVATAR</h2>
+            <div class="selection-grid">
+                <div class="character-card unlocked" data-character="maya">
+                    <div class="character-avatar female">👩‍🚀</div>
+                    <h3>MAYA</h3>
+                    <div class="unlock-status">UNLOCKED</div>
+                </div>
+                <div class="character-card locked" data-character="jack">
+                    <div class="character-avatar male">👨‍🚀</div>
+                    <h3>JACK</h3>
+                    <div class="unlock-status">LOCKED</div>
+                    <div class="unlock-cost">500 AURA</div>
+                </div>
+                <div class="character-card locked" data-character="alex">
+                    <div class="character-avatar male">👨‍💼</div>
+                    <h3>ALEX</h3>
+                    <div class="unlock-status">LOCKED</div>
+                    <div class="unlock-cost">1000 AURA</div>
+                </div>
+            </div>
+            <button class="retro-btn back-btn" onclick="showScreen('mainMenu')">BACK</button>
+        </div>
+    </div>
+
+    <!-- Vehicle Selection Screen -->
+    <div id="vehicleSelect" class="screen">
+        <div class="retro-container">
+            <h2 class="screen-title">SELECT VEHICLE</h2>
+            <div class="selection-grid">
+                <div class="vehicle-card unlocked" data-vehicle="car">
+                    <div class="vehicle-icon">🚗</div>
+                    <h3>RETRO CAR</h3>
+                    <div class="vehicle-stats">
+                        <div>Speed: ⭐⭐⭐</div>
+                        <div>Power: ⭐⭐</div>
+                    </div>
+                    <div class="unlock-status">UNLOCKED</div>
+                </div>
+                <div class="vehicle-card locked" data-vehicle="bike">
+                    <div class="vehicle-icon">🏍️</div>
+                    <h3>NEON BIKE</h3>
+                    <div class="vehicle-stats">
+                        <div>Speed: ⭐⭐⭐⭐</div>
+                        <div>Power: ⭐⭐⭐</div>
+                    </div>
+                    <div class="unlock-status">LOCKED</div>
+                    <div class="unlock-cost">750 AURA</div>
+                </div>
+            </div>
+            <button class="retro-btn back-btn" onclick="showScreen('mainMenu')">BACK</button>
+        </div>
+    </div>
+
+    <!-- Map Selection Screen -->
+    <div id="mapSelect" class="screen">
+        <div class="retro-container">
+            <h2 class="screen-title">SELECT MAP</h2>
+            <div class="selection-grid">
+                <div class="map-card unlocked" data-map="normal">
+                    <div class="map-preview normal-map">🏔️</div>
+                    <h3>RETRO HILLS</h3>
+                    <div class="map-description">Classic mountain terrain with neon vibes</div>
+                    <div class="unlock-status">UNLOCKED</div>
+                </div>
+                <div class="map-card locked" data-map="space">
+                    <div class="map-preview space-map">🌌</div>
+                    <h3>COSMIC VOID</h3>
+                    <div class="map-description">Zero gravity space adventure</div>
+                    <div class="unlock-status">LOCKED</div>
+                    <div class="unlock-cost">1500 AURA</div>
+                </div>
+            </div>
+            <button class="retro-btn back-btn" onclick="showScreen('mainMenu')">BACK</button>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings" class="screen">
+        <div class="retro-container">
+            <h2 class="screen-title">SETTINGS</h2>
+            <div class="settings-panel">
+                <div class="setting-item">
+                    <label>VOLUME</label>
+                    <div class="volume-control">
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                        <span id="volumeValue">50%</span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label>GOOGLE PLAY GAMES</label>
+                    <button class="retro-btn secondary" onclick="linkGooglePlay()">
+                        <span>LINK ACCOUNT</span>
+                    </button>
+                </div>
+            </div>
+            <button class="retro-btn back-btn" onclick="showScreen('mainMenu')">BACK</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-hud">
+            <div class="hud-item">
+                <span class="hud-label">AURA:</span>
+                <span id="auraCount">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">FUEL:</span>
+                <div class="fuel-bar">
+                    <div id="fuelLevel" class="fuel-fill"></div>
+                </div>
+            </div>
+            <button class="pause-btn" onclick="pauseGame()">⏸️</button>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div class="game-controls">
+            <button class="control-btn" id="reverseBtn">◀️</button>
+            <button class="control-btn" id="accelerateBtn">▶️</button>
+        </div>
+        
+        <button class="retro-btn back-btn game-back" onclick="endGame()">BACK TO MENU</button>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu" class="overlay">
+        <div class="pause-panel">
+            <h3>GAME PAUSED</h3>
+            <button class="retro-btn" onclick="resumeGame()">RESUME</button>
+            <button class="retro-btn" onclick="endGame()">QUIT</button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="overlay">
+        <div class="loading-content">
+            <div class="retro-loader"></div>
+            <p>LOADING RETRO EXPERIENCE...</p>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="physics.js"></script>
+    <script src="game.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
