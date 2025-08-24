@@ -325,9 +325,9 @@ class Vehicle {
         
         // Rims (more realistic)
         const rimGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, wheelRadius - 2);
-        rimGradient.addColorStop(0, '#silver');
-        rimGradient.addColorStop(0.7, '#999');
-        rimGradient.addColorStop(1, '#555');
+        rimGradient.addColorStop(0, '#C0C0C0');
+        rimGradient.addColorStop(0.7, '#999999');
+        rimGradient.addColorStop(1, '#555555');
         
         // Front wheel rim
         ctx.save();
