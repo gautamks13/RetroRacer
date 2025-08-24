@@ -110,7 +110,7 @@ body::after {
     font-size: 3rem;
     font-weight: 900;
     margin-bottom: 2rem;
-    color: #ffffff;
+    color: var(--neon-pink);
     text-shadow: 
         0 0 5px var(--neon-pink),
         0 0 10px var(--neon-pink),
@@ -130,8 +130,8 @@ body::after {
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 2rem;
-    color: #ffffff;
-    text-shadow: 0 0 10px var(--neon-blue);
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
     letter-spacing: 2px;
 }
 
@@ -146,8 +146,8 @@ body::after {
 /* Retro Buttons */
 .retro-btn {
     background: linear-gradient(45deg, #333333, #555555);
-    border: 2px solid #ffffff;
-    color: #ffffff;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
     padding: 1rem 2rem;
     font-family: 'Exo 2', var(--retro-font);
     font-size: 1rem;
@@ -159,14 +159,14 @@ body::after {
     text-transform: uppercase;
     border-radius: 8px;
     letter-spacing: 1px;
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(255, 0, 128, 0.3);
 }
 
 .retro-btn:hover {
     background: linear-gradient(45deg, #555555, #777777);
     box-shadow: 
-        0 0 25px rgba(255, 255, 255, 0.6),
-        inset 0 0 20px rgba(255, 255, 255, 0.2);
+        0 0 25px rgba(255, 0, 128, 0.8),
+        inset 0 0 20px rgba(255, 0, 128, 0.2);
     transform: translateY(-3px) scale(1.05);
     border-color: var(--neon-blue);
     color: var(--neon-blue);
@@ -211,19 +211,19 @@ body::after {
 /* Character Cards */
 .character-card, .vehicle-card, .map-card {
     background: linear-gradient(135deg, #2a2a2a, #404040);
-    border: 2px solid #ffffff;
+    border: 2px solid var(--neon-pink);
     padding: 2rem;
     border-radius: 15px;
     transition: all 0.3s ease;
     cursor: pointer;
     position: relative;
-    box-shadow: 0 5px 25px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 25px rgba(255, 0, 128, 0.2);
 }
 
 .character-card.unlocked:hover, .vehicle-card.unlocked:hover, .map-card.unlocked:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
-    border-color: var(--neon-pink);
+    box-shadow: 0 15px 40px rgba(255, 0, 128, 0.5);
+    border-color: var(--neon-blue);
     background: linear-gradient(135deg, #404040, #555555);
 }
 
@@ -240,7 +240,7 @@ body::after {
 }
 
 .character-card h3, .vehicle-card h3, .map-card h3 {
-    color: #ffffff;
+    color: var(--neon-pink);
     margin-bottom: 0.5rem;
     font-size: 1.2rem;
     font-family: 'Orbitron', monospace;
@@ -282,11 +282,11 @@ body::after {
 /* Settings Panel */
 .settings-panel {
     background: linear-gradient(135deg, #2a2a2a, #404040);
-    border: 2px solid #ffffff;
+    border: 2px solid var(--neon-pink);
     padding: 2rem;
     border-radius: 15px;
     margin: 2rem 0;
-    box-shadow: 0 5px 25px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 25px rgba(255, 0, 128, 0.2);
 }
 
 .setting-item {
@@ -295,8 +295,8 @@ body::after {
     align-items: center;
     margin: 1.5rem 0;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 0, 128, 0.3);
+    color: var(--neon-pink);
 }
 
 .setting-item:last-child {

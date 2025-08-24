@@ -17,7 +17,7 @@ class Game {
         this.spawnDistance = 200;
         this.lastCollectibleSpawn = 0;
         
-        // Mobile controls
+        // Mobile controls - ensure they start as false
         this.touchControls = {
             accelerate: false,
             reverse: false
@@ -116,6 +116,13 @@ class Game {
         this.distance = 0;
         this.score = 0;
         
+        // Reset input states
+        this.keys = {};
+        this.touchControls = {
+            accelerate: false,
+            reverse: false
+        };
+        
         // Generate initial collectibles
         this.generateCollectibles();
         
@@ -186,23 +193,23 @@ class Game {
         let accelerating = false;
         let reversing = false;
         
-        // Keyboard input
-        if (this.keys['ArrowRight'] || this.keys['KeyD']) {
+        // Keyboard input - only if keys are explicitly pressed
+        if (this.keys['ArrowRight'] === true || this.keys['KeyD'] === true) {
             accelerating = true;
         }
-        if (this.keys['ArrowLeft'] || this.keys['KeyA']) {
+        if (this.keys['ArrowLeft'] === true || this.keys['KeyA'] === true) {
             reversing = true;
         }
         
-        // Touch input
-        if (this.touchControls.accelerate) {
+        // Touch input - only if explicitly activated
+        if (this.touchControls.accelerate === true) {
             accelerating = true;
         }
-        if (this.touchControls.reverse) {
+        if (this.touchControls.reverse === true) {
             reversing = true;
         }
         
-        // Apply forces
+        // Apply forces only when input is active
         if (accelerating) {
             const force = this.vehicle.accelerate();
             this.physics.applyEngineForce(this.vehicle, force);
@@ -424,17 +431,19 @@ class Game {
         const cloudColor = isNight ? 'rgba(100, 100, 150, 0.4)' : 'rgba(255, 255, 255, 0.6)';
         this.ctx.fillStyle = cloudColor;
         
-        // Multiple cloud layers with different speeds
+        // Multiple cloud layers with different speeds - positioned above terrain
         for (let layer = 0; layer < 3; layer++) {
             const speed = (layer + 1) * 15;
-            const yOffset = layer * 60 + 80;
+            const yOffset = layer * 40 + 50; // Higher up to avoid terrain
             
             for (let i = 0; i < 8; i++) {
                 const x = ((i * 200 + time * speed) % (this.canvas.width + 100)) - 50;
-                const y = yOffset + Math.sin(time * 0.5 + i) * 20;
+                const y = yOffset + Math.sin(time * 0.5 + i) * 15;
                 
-                // Draw cloud shape
-                this.drawCloud(x, y, 40 + layer * 10);
+                // Only draw clouds in the upper portion of screen (above terrain)
+                if (y < this.canvas.height * 0.4) {
+                    this.drawCloud(x, y, 35 + layer * 8);
+                }
             }
         }
     }
