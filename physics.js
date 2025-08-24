@@ -40,8 +40,11 @@ class PhysicsEngine {
     checkTerrainCollision(object, terrain) {
         const groundY = this.getGroundHeight(object.x, terrain);
         
-        if (object.y + object.height >= groundY) {
-            object.y = groundY - object.height;
+        // Adjust collision to account for vehicle bottom (not including protruding wheels)
+        const vehicleBottom = object.y + object.height - 8; // 8px margin for wheels
+        
+        if (vehicleBottom >= groundY) {
+            object.y = groundY - object.height + 8;
             
             if (object.velocityY > 0) {
                 object.velocityY *= -this.bounceDamping;
@@ -188,28 +191,95 @@ class Vehicle {
     }
 
     drawCar(ctx) {
-        // Car body
-        ctx.fillStyle = '#ff0080';
+        // Car body - main chassis
+        const gradient = ctx.createLinearGradient(-this.width/2, -this.height/2, this.width/2, this.height/2);
+        gradient.addColorStop(0, '#ff0080');
+        gradient.addColorStop(0.5, '#ff3399');
+        gradient.addColorStop(1, '#cc0066');
+        ctx.fillStyle = gradient;
         ctx.fillRect(-this.width/2, -this.height/2, this.width, this.height);
         
-        // Car windows
-        ctx.fillStyle = '#00ffff';
-        ctx.fillRect(-this.width/2 + 5, -this.height/2 + 5, this.width - 10, this.height/2);
+        // Car body outline
+        ctx.strokeStyle = '#ff0080';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-this.width/2, -this.height/2, this.width, this.height);
         
-        // Wheels
-        ctx.fillStyle = '#333';
+        // Hood detail
+        ctx.fillStyle = '#ff66b3';
+        ctx.fillRect(-this.width/2 + 2, -this.height/2 + 2, this.width/3, this.height - 4);
+        
+        // Car windows - tinted with neon glow
+        const windowGradient = ctx.createLinearGradient(-this.width/2 + 5, -this.height/2 + 3, this.width/2 - 5, -this.height/2 + 12);
+        windowGradient.addColorStop(0, '#00ffff');
+        windowGradient.addColorStop(1, '#0099cc');
+        ctx.fillStyle = windowGradient;
+        ctx.fillRect(-this.width/2 + 8, -this.height/2 + 3, this.width - 16, this.height/2 - 2);
+        
+        // Window frame
+        ctx.strokeStyle = '#00ffff';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-this.width/2 + 8, -this.height/2 + 3, this.width - 16, this.height/2 - 2);
+        
+        // Headlights
+        ctx.fillStyle = '#ffff99';
         ctx.beginPath();
-        ctx.arc(-this.width/2 + 15, this.height/2, 8, 0, Math.PI * 2);
-        ctx.arc(this.width/2 - 15, this.height/2, 8, 0, Math.PI * 2);
+        ctx.arc(this.width/2 - 5, -this.height/2 + 8, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffff00';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        // Taillights
+        ctx.fillStyle = '#ff3333';
+        ctx.beginPath();
+        ctx.arc(-this.width/2 + 3, -this.height/2 + 8, 2, 0, Math.PI * 2);
         ctx.fill();
         
-        // Wheel rims
+        // Wheels with better design
+        ctx.fillStyle = '#222';
+        ctx.beginPath();
+        ctx.arc(-this.width/2 + 15, this.height/2 - 2, 8, 0, Math.PI * 2);
+        ctx.arc(this.width/2 - 15, this.height/2 - 2, 8, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Wheel rims with spokes
         ctx.strokeStyle = '#00ff00';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(-this.width/2 + 15, this.height/2, 6, 0, Math.PI * 2);
-        ctx.arc(this.width/2 - 15, this.height/2, 6, 0, Math.PI * 2);
+        ctx.arc(-this.width/2 + 15, this.height/2 - 2, 6, 0, Math.PI * 2);
+        ctx.arc(this.width/2 - 15, this.height/2 - 2, 6, 0, Math.PI * 2);
         ctx.stroke();
+        
+        // Wheel spokes
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            // Front wheel spokes
+            ctx.beginPath();
+            ctx.moveTo(-this.width/2 + 15, this.height/2 - 2);
+            ctx.lineTo(
+                -this.width/2 + 15 + Math.cos(angle) * 4,
+                this.height/2 - 2 + Math.sin(angle) * 4
+            );
+            ctx.stroke();
+            
+            // Rear wheel spokes
+            ctx.beginPath();
+            ctx.moveTo(this.width/2 - 15, this.height/2 - 2);
+            ctx.lineTo(
+                this.width/2 - 15 + Math.cos(angle) * 4,
+                this.height/2 - 2 + Math.sin(angle) * 4
+            );
+            ctx.stroke();
+        }
+        
+        // Neon underglow effect
+        ctx.shadowColor = '#ff0080';
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = '#ff0080';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-this.width/2 - 1, -this.height/2 - 1, this.width + 2, this.height + 2);
+        ctx.shadowBlur = 0;
     }
 
     drawBike(ctx) {

@@ -2,7 +2,7 @@
 class AudioManager {
     constructor() {
         this.audioContext = null;
-        this.masterVolume = 0.5;
+        this.masterVolume = 0.3; // Lower default volume
         this.sounds = {};
         this.backgroundMusic = null;
         this.isBackgroundMusicPlaying = false;
@@ -170,45 +170,85 @@ class AudioManager {
     createBackgroundMusic() {
         if (!this.audioContext) return null;
 
-        // Create a retro synthwave-style background track
+        // Create a jazz-style background track inspired by classic crooner era
         const context = this.audioContext;
         const bassOsc = context.createOscillator();
+        const chordOsc1 = context.createOscillator();
+        const chordOsc2 = context.createOscillator();
         const leadOsc = context.createOscillator();
         const bassGain = context.createGain();
+        const chordGain = context.createGain();
         const leadGain = context.createGain();
         const filter = context.createBiquadFilter();
+        const reverb = context.createConvolver();
         
-        // Bass line
-        bassOsc.type = 'square';
-        bassOsc.frequency.setValueAtTime(80, context.currentTime);
+        // Bass line - walking bass style
+        bassOsc.type = 'sine';
+        bassOsc.frequency.setValueAtTime(65, context.currentTime); // Low C
         bassOsc.connect(bassGain);
         bassGain.connect(context.destination);
-        bassGain.gain.setValueAtTime(this.masterVolume * 0.1, context.currentTime);
+        bassGain.gain.setValueAtTime(this.masterVolume * 0.08, context.currentTime);
         
-        // Lead synth
-        leadOsc.type = 'sawtooth';
-        leadOsc.frequency.setValueAtTime(440, context.currentTime);
+        // Chord accompaniment
+        chordOsc1.type = 'sine';
+        chordOsc2.type = 'sine';
+        chordOsc1.frequency.setValueAtTime(261, context.currentTime); // Middle C
+        chordOsc2.frequency.setValueAtTime(330, context.currentTime); // E
+        
+        chordOsc1.connect(chordGain);
+        chordOsc2.connect(chordGain);
+        chordGain.connect(context.destination);
+        chordGain.gain.setValueAtTime(this.masterVolume * 0.04, context.currentTime);
+        
+        // Lead melody - smoother, jazz-style
+        leadOsc.type = 'sine';
+        leadOsc.frequency.setValueAtTime(523, context.currentTime); // High C
         leadOsc.connect(filter);
         filter.connect(leadGain);
         leadGain.connect(context.destination);
         
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(2000, context.currentTime);
-        leadGain.gain.setValueAtTime(this.masterVolume * 0.05, context.currentTime);
+        filter.frequency.setValueAtTime(3000, context.currentTime);
+        leadGain.gain.setValueAtTime(this.masterVolume * 0.06, context.currentTime);
         
-        // Simple melody pattern
-        const melody = [440, 523, 659, 523, 440, 392, 330, 392];
+        // Melody inspired by "My Way" chord progressions
+        const melody = [523, 494, 440, 392, 349, 330, 294, 330, 349, 392, 440, 494];
+        const bassLine = [65, 73, 82, 87, 98, 110, 123, 131];
+        const chords = [
+            [261, 330], [294, 370], [330, 415], [349, 440],
+            [392, 494], [440, 554], [494, 622], [523, 659]
+        ];
+        
         let currentNote = 0;
+        let currentBass = 0;
+        let currentChord = 0;
         
         const playNextNote = () => {
             if (this.isBackgroundMusicPlaying) {
+                // Update melody
                 leadOsc.frequency.setValueAtTime(melody[currentNote], context.currentTime);
                 currentNote = (currentNote + 1) % melody.length;
-                setTimeout(playNextNote, 500);
+                
+                // Update bass every 2 melody notes for walking bass feel
+                if (currentNote % 2 === 0) {
+                    bassOsc.frequency.setValueAtTime(bassLine[currentBass], context.currentTime);
+                    currentBass = (currentBass + 1) % bassLine.length;
+                }
+                
+                // Update chords every 4 melody notes
+                if (currentNote % 4 === 0) {
+                    chordOsc1.frequency.setValueAtTime(chords[currentChord][0], context.currentTime);
+                    chordOsc2.frequency.setValueAtTime(chords[currentChord][1], context.currentTime);
+                    currentChord = (currentChord + 1) % chords.length;
+                }
+                
+                setTimeout(playNextNote, 800); // Slower, more relaxed tempo
             }
         };
         
         bassOsc.start();
+        chordOsc1.start();
+        chordOsc2.start();
         leadOsc.start();
         playNextNote();
         
@@ -216,6 +256,8 @@ class AudioManager {
             stop: () => {
                 this.isBackgroundMusicPlaying = false;
                 bassOsc.stop();
+                chordOsc1.stop();
+                chordOsc2.stop();
                 leadOsc.stop();
             }
         };

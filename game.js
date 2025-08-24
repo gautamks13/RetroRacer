@@ -362,18 +362,23 @@ class Game {
     }
 
     drawTerrain() {
+        const startX = this.camera.x - 100;
+        const endX = this.camera.x + this.canvas.width + 100;
+        
+        // Draw terrain line
         this.ctx.strokeStyle = '#00ff00';
         this.ctx.lineWidth = 3;
         this.ctx.beginPath();
         
-        const startX = this.camera.x - 100;
-        const endX = this.camera.x + this.canvas.width + 100;
-        
         let firstPoint = true;
+        let terrainPoints = [];
+        
         for (let x = startX; x < endX; x += 5) {
             const y = this.physics.getGroundHeight(x, null);
             const screenX = x - this.camera.x;
             const screenY = y - this.camera.y;
+            
+            terrainPoints.push({x: screenX, y: screenY});
             
             if (firstPoint) {
                 this.ctx.moveTo(screenX, screenY);
@@ -385,11 +390,46 @@ class Game {
         
         this.ctx.stroke();
         
-        // Fill terrain
-        this.ctx.fillStyle = 'rgba(0, 255, 0, 0.1)';
+        // Fill area below terrain (underground)
+        this.ctx.beginPath();
+        this.ctx.moveTo(terrainPoints[0].x, terrainPoints[0].y);
+        
+        for (let i = 1; i < terrainPoints.length; i++) {
+            this.ctx.lineTo(terrainPoints[i].x, terrainPoints[i].y);
+        }
+        
         this.ctx.lineTo(endX - this.camera.x, this.canvas.height);
         this.ctx.lineTo(startX - this.camera.x, this.canvas.height);
         this.ctx.closePath();
+        
+        // Underground gradient
+        const undergroundGradient = this.ctx.createLinearGradient(0, terrainPoints[0].y, 0, this.canvas.height);
+        undergroundGradient.addColorStop(0, 'rgba(139, 69, 19, 0.3)'); // Brown
+        undergroundGradient.addColorStop(0.5, 'rgba(101, 67, 33, 0.5)'); // Darker brown
+        undergroundGradient.addColorStop(1, 'rgba(62, 39, 35, 0.8)'); // Very dark brown
+        
+        this.ctx.fillStyle = undergroundGradient;
+        this.ctx.fill();
+        
+        // Fill area above terrain (sky)
+        this.ctx.beginPath();
+        this.ctx.moveTo(terrainPoints[0].x, terrainPoints[0].y);
+        
+        for (let i = 1; i < terrainPoints.length; i++) {
+            this.ctx.lineTo(terrainPoints[i].x, terrainPoints[i].y);
+        }
+        
+        this.ctx.lineTo(endX - this.camera.x, 0);
+        this.ctx.lineTo(startX - this.camera.x, 0);
+        this.ctx.closePath();
+        
+        // Sky gradient overlay
+        const skyGradient = this.ctx.createLinearGradient(0, 0, 0, terrainPoints[0].y);
+        skyGradient.addColorStop(0, 'rgba(138, 43, 226, 0.1)'); // Purple tint
+        skyGradient.addColorStop(0.7, 'rgba(255, 0, 128, 0.05)'); // Pink tint
+        skyGradient.addColorStop(1, 'rgba(0, 255, 255, 0.1)'); // Cyan tint
+        
+        this.ctx.fillStyle = skyGradient;
         this.ctx.fill();
     }
 

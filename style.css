@@ -1,4 +1,6 @@
 /* 80s Retro Theme Variables */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;700&display=swap');
+
 :root {
     --neon-pink: #ff0080;
     --neon-blue: #00ffff;
@@ -6,7 +8,7 @@
     --neon-green: #00ff00;
     --dark-bg: #0a0a0a;
     --grid-color: #333;
-    --retro-font: 'Courier New', monospace;
+    --retro-font: 'Orbitron', 'Exo 2', monospace;
 }
 
 * {
@@ -21,6 +23,7 @@ body {
     color: var(--neon-blue);
     overflow: hidden;
     position: relative;
+    font-weight: 400;
 }
 
 /* Animated Background */
@@ -76,8 +79,9 @@ body::before {
 
 /* Neon Title */
 .neon-title {
+    font-family: 'Orbitron', monospace;
     font-size: 3rem;
-    font-weight: bold;
+    font-weight: 900;
     margin-bottom: 2rem;
     text-shadow: 
         0 0 5px var(--neon-pink),
@@ -85,6 +89,7 @@ body::before {
         0 0 20px var(--neon-pink),
         0 0 40px var(--neon-pink);
     animation: neonPulse 2s ease-in-out infinite alternate;
+    letter-spacing: 3px;
 }
 
 @keyframes neonPulse {
@@ -93,10 +98,13 @@ body::before {
 }
 
 .screen-title {
+    font-family: 'Orbitron', monospace;
     font-size: 2rem;
+    font-weight: 700;
     margin-bottom: 2rem;
     color: var(--neon-blue);
     text-shadow: 0 0 10px var(--neon-blue);
+    letter-spacing: 2px;
 }
 
 /* Menu Grid */
@@ -113,22 +121,24 @@ body::before {
     border: 2px solid var(--neon-blue);
     color: var(--neon-blue);
     padding: 1rem 2rem;
-    font-family: var(--retro-font);
+    font-family: 'Exo 2', var(--retro-font);
     font-size: 1rem;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
     text-transform: uppercase;
+    border-radius: 8px;
+    letter-spacing: 1px;
 }
 
 .retro-btn:hover {
     background: linear-gradient(45deg, #16213e, #1a1a2e);
     box-shadow: 
-        0 0 20px var(--neon-blue),
-        inset 0 0 20px rgba(0, 255, 255, 0.1);
-    transform: translateY(-2px);
+        0 0 25px var(--neon-blue),
+        inset 0 0 20px rgba(0, 255, 255, 0.15);
+    transform: translateY(-3px) scale(1.05);
 }
 
 .retro-btn.primary {
@@ -172,15 +182,17 @@ body::before {
     background: linear-gradient(135deg, #1a1a2e, #16213e);
     border: 2px solid var(--neon-blue);
     padding: 2rem;
-    border-radius: 10px;
+    border-radius: 15px;
     transition: all 0.3s ease;
     cursor: pointer;
     position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 .character-card.unlocked:hover, .vehicle-card.unlocked:hover, .map-card.unlocked:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4);
+    border-color: var(--neon-pink);
 }
 
 .character-card.locked, .vehicle-card.locked, .map-card.locked {
@@ -199,6 +211,9 @@ body::before {
     color: var(--neon-pink);
     margin-bottom: 0.5rem;
     font-size: 1.2rem;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .unlock-status {
@@ -294,24 +309,26 @@ body::before {
 
 .game-hud {
     position: absolute;
-    top: 1rem;
+    bottom: 100px;
     left: 1rem;
     right: 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 10;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 1rem;
-    border-radius: 10px;
-    border: 1px solid var(--neon-blue);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0.8rem;
+    border-radius: 15px;
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
 }
 
 .hud-item {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: bold;
+    font-weight: 700;
+    font-family: 'Exo 2', monospace;
 }
 
 .hud-label {
