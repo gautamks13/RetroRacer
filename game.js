@@ -260,6 +260,9 @@ class Game {
                     if (typeof updateAuraDisplay === 'function') {
                         updateAuraDisplay();
                     }
+                    if (typeof saveGameState === 'function') {
+                        saveGameState();
+                    }
                     if (typeof playSound === 'function') {
                         playSound('collect');
                     }

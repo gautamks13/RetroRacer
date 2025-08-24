@@ -110,7 +110,7 @@ body::after {
     font-size: 3rem;
     font-weight: 900;
     margin-bottom: 2rem;
-    color: var(--neon-pink);
+    color: #ffffff;
     text-shadow: 
         0 0 5px var(--neon-pink),
         0 0 10px var(--neon-pink),
